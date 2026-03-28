@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+Para poder ejecutar el proyecto, es necesario ejecutar el comando npm instal y luego npm run dev.
 
-First, run the development server:
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Este proyecto lo he dividio en tres componentes, una careta lib para la ruta de la api con axios y otrapara los tipos.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Componentes:
+ -El componente page principal.
+ -Un componente country card.
+ -Un componente country info para la ruta dinámica.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Tipos: 
+    -CpountryType para los objetos que devuelve la api. No he sabido tipar lenguajes y currencies, por lo que no podrán estar en el ejercicio de la ruta dinámica.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Page Principal:
 
-## Learn More
+    Contiene una función que realiza una llamada a la api la cual, dependiendo de si el valor de un input de búsqueda está vacío o no, devuelve una lista completa de países o solo una lista de países filtrados por nombre, el cual se especifica mediante el valor del input. Esta función es llamada dentro de un use effect sin parámetros y guarda el resultdo de la llamada en una variable de estado countries.
 
-To learn more about Next.js, take a look at the following resources:
+    Tras obtener nuestra lista de países, crearemos una lista de country cards a partir de los países contenidos ena esta.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Country Card:
+    
+    Componente simple que recibe como parámetro un objeto tipo countryType.
+    Refleja los datos pedidos en el enunciado a través de este cobjeto. Hay que mencionar que este consiste en un botton en el cual, al hacer click sobre el, te lleva a la ruta dinámica [name], pasandole a la ruta el nombre comun del país.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Cuntry Info: 
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+    Recibe como parámetro el nombre del país, y lo usa en una función que realiza una llamada a la api solo con el endpoint de buscar por nombre.
+    Tras esto, es llamada en un use effect que se actualiza cuando el nombre que se le pasa a la ruta como parámetro cambia.
+    Luego los datos se reflejan lamando solo al país de la posición 0 de la respuesta de la api, puesto que es el único que nos interesa.

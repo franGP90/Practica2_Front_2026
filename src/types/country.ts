@@ -1,19 +1,25 @@
-export type CountryType = {
-  name: {
-    common: string;
+type NativeName = {
+  [languageCode: string]: {
     official: string;
-    nativeName: {
-      [languageCode: string]: {
-        official: string;
-        common: string;
-      };
-    };
+    common: string;
   };
-  currencies: {
-    [currencyCode: string]: {
-      name: string;
-      symbol: string;
-    };
-  };
+};
+
+type CountryName = {
+  common: string;
+  official: string;
+  nativeName: NativeName;
+};
+
+type Currency = {
+  name: string;
+  symbol: string;
+};
+
+export type CountryType = {
+  flag: string;
+  name: CountryName;
   capital: string[];
+  subregion: string;
+  population: number;
 };

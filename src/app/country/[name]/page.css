@@ -1,0 +1,9 @@
+.page {
+     display: flex;
+     flex-direction: column;
+}
+
+.name {
+    color:chocolate;
+    text-underline-offset:calc();
+}

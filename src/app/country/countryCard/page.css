@@ -1,0 +1,16 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    max-width: 50vh;
+    width: 100%;
+    padding: 20px;
+    justify-items: center;
+    border: solid black;
+    justify-self: center;
+}
+
+.flag {
+    width: 64px;
+    height: 64px;
+}
+
